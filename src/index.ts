@@ -12,10 +12,10 @@ import {
 import { z } from 'zod';
 import { fetchLawData } from './scraper.js';
 import { searchLaw } from './search.js';
-import { LawData } from './types.js';
+import { LawData, PracticeNote } from './types.js';
 import { InterpretationScraper } from './interpretation_scraper.js';
 
-class BuildingCodeServer {
+class HKBuildingCodeServer {
   private server: Server;
   private lawData: LawData | null = null;
   private interpretationScraper: InterpretationScraper;
@@ -24,8 +24,8 @@ class BuildingCodeServer {
     this.interpretationScraper = new InterpretationScraper();
     this.server = new Server(
       {
-        name: 'taiwan-building-code-tracker',
-        version: '1.1.0',
+        name: 'hk-building-code-tracker',
+        version: '1.0.0',
       },
       {
         capabilities: {
@@ -37,8 +37,7 @@ class BuildingCodeServer {
 
     this.setupToolHandlers();
     this.setupPromptHandlers();
-    
-    // Error handling
+
     this.server.onerror = (error) => console.error('[MCP Error]', error);
     process.on('SIGINT', async () => {
       await this.interpretationScraper.close();
@@ -52,22 +51,22 @@ class BuildingCodeServer {
       prompts: [
         {
           name: 'analyze-building-case',
-          description: '綜合案例適法性分析 (Comprehensive Case Analysis)',
+          description: 'Comprehensive case legality analysis for HK building works',
           arguments: [
             {
               name: 'caseName',
-              description: '要分析的建築案例名稱 (例：陽台外推、頂樓加蓋、載重計算)',
+              description: 'Case to analyze (e.g., balcony addition, rooftop structure, load calculation)',
               required: true,
             },
           ],
         },
         {
-          name: 'track-interpretations',
-          description: '解釋函令深度追蹤 (Interpretation Deep Dive)',
+          name: 'track-practice-notes',
+          description: 'Practice Notes and Circular Letters deep dive',
           arguments: [
             {
               name: 'topic',
-              description: '要追蹤的實務議題 (例：採光面積、違章認定)',
+              description: 'Topic to track (e.g., fire safety, unauthorized works, structural requirements)',
               required: true,
             },
           ],
@@ -77,27 +76,38 @@ class BuildingCodeServer {
 
     this.server.setRequestHandler(GetPromptRequestSchema, async (request) => {
       if (request.params.name === 'analyze-building-case') {
-        const caseName = request.params.arguments?.caseName || '未指定案例';
+        const caseName = request.params.arguments?.caseName || 'Unspecified case';
         return {
           messages: [
             {
               role: 'user',
               content: {
                 type: 'text',
-                text: `請針對「${caseName}」進行法律與構造適法性分析。\n\n執行步驟：\n1. 請優先使用 search_building_code 工具尋找相關的「母法條文」。\n2. 接著使用 search_building_interpretations 工具尋找相關的「解釋函」或「解釋令」。\n3. 請對比條文與函釋，分析該案例在實務上的判定標準、可能的罰則或合法申請的路徑。\n4. 最後請務必列出所有引用的條文編號、解釋函號與原始官網 URL 連結供複查。`,
+                text: `Please analyze the legality of "${caseName}" under Hong Kong Building Regulations.
+
+Steps:
+1. Use search_hk_building_code to find relevant Building Ordinance (Cap. 123) articles.
+2. Use search_hk_practice_notes to find relevant Practice Notes (PNAP/PNRC/JPN) or Circular Letters.
+3. Compare the regulations with the case to determine compliance standards, potential penalties, or approval pathways.
+4. Always cite the section numbers, PN reference numbers, and official URLs for verification.`,
               },
             },
           ],
         };
-      } else if (request.params.name === 'track-interpretations') {
-        const topic = request.params.arguments?.topic || '未指定議題';
+      } else if (request.params.name === 'track-practice-notes') {
+        const topic = request.params.arguments?.topic || 'Unspecified topic';
         return {
           messages: [
             {
               role: 'user',
               content: {
                 type: 'text',
-                text: `請扮演專業地政與建築法律顧問，深度追蹤「${topic}」的官方見解。\n\n執行步驟：\n1. 使用 search_building_interpretations 工具檢索至少 5 筆相關函釋。\n2. 依照「發文日期」由新到舊排列。\n3. 重點分析：該議題在實務執行上的核心爭議點、近年來官方見解是否有變更、以及引用之函號與原文網址。`,
+                text: `Please act as a professional building control consultant and deeply research Practice Notes and Circular Letters related to "${topic}".
+
+Steps:
+1. Use search_hk_practice_notes to find at least 5 relevant PNAP/PNRC/JPN or Circular Letters.
+2. Sort by date (newest first).
+3. Analyze: core issues in practical implementation, whether BD stance has changed recently, and cite all reference numbers with original URLs.`,
               },
             },
           ],
@@ -111,18 +121,18 @@ class BuildingCodeServer {
     this.server.setRequestHandler(ListToolsRequestSchema, async () => ({
       tools: [
         {
-          name: 'search_building_code',
-          description: "Search for official law articles in the 'Taiwan Building Code - Construction Works' (建築技術規則建築構造編). [IMPORTANT] The search 'query' MUST be in Traditional Chinese. Extract 1-3 core nouns from the conversation (e.g., '活載重', '地震力', '基礎構造') and use them as the query. Do not use long sentences.",
+          name: 'search_hk_building_code',
+          description: "Search the Buildings Ordinance (Cap. 123) articles. [IMPORTANT] Use English keywords. Extract 1-3 core nouns (e.g., 'structural steel', 'fire exit', 'drainage'). Use these as the query. Do not use long sentences.",
           inputSchema: {
             type: 'object',
             properties: {
               query: {
                 type: 'string',
-                description: 'Search keyword in Traditional Chinese.',
+                description: 'Search keyword in English (from Buildings Ordinance)',
               },
               limit: {
                 type: 'number',
-                description: 'Maximum number of results to return (default 10).',
+                description: 'Maximum number of results (default 10)',
                 default: 10,
               },
             },
@@ -130,18 +140,18 @@ class BuildingCodeServer {
           },
         },
         {
-          name: 'search_building_interpretations',
-          description: "Search for official interpretations (解釋函) and administrative orders (解釋令) from the Taiwan National Land Management Agency (內政部國土管理署). [IMPORTANT] Use this tool whenever the user mentions '解釋函' or '解釋令'. The search 'query' MUST be in Traditional Chinese (e.g., '採光', '違章建築', '防火避難'). Use 1-2 core nouns from the conversation. This tool returns document numbers and official URLs; you MUST provide these URLs to the user for verification.",
+          name: 'search_hk_practice_notes',
+          description: "Search official Practice Notes (PNAP/PNRC/JPN/PNBI) and Circular Letters from the Hong Kong Buildings Department. [IMPORTANT] Use this when user mentions 'practice note', 'PNAP', 'PNRC', 'circular letter', or 'BD requirements'. Use English keywords (e.g., 'fire safety', 'unauthorized works', 'minimum headroom'). Returns document reference numbers and official URLs.",
           inputSchema: {
             type: 'object',
             properties: {
               query: {
                 type: 'string',
-                description: 'Search keyword in Traditional Chinese.',
+                description: 'Search keyword in English',
               },
               limit: {
                 type: 'number',
-                description: 'Maximum number of results to return (default 5).',
+                description: 'Maximum number of results (default 5)',
                 default: 5,
               },
             },
@@ -149,22 +159,22 @@ class BuildingCodeServer {
           },
         },
         {
-            name: 'refresh_data',
-            description: 'Forcefully re-fetch the latest law articles from the official database and update the local cache.',
-            inputSchema: {
-              type: 'object',
-              properties: {},
-            },
+          name: 'refresh_hk_data',
+          description: 'Force re-fetch the latest Buildings Ordinance articles from legislation.gov.hk and update local cache.',
+          inputSchema: {
+            type: 'object',
+            properties: {},
           },
+        },
       ],
     }));
 
     this.server.setRequestHandler(CallToolRequestSchema, async (request) => {
       try {
-        if (request.params.name === 'search_building_code') {
+        if (request.params.name === 'search_hk_building_code') {
           const { query, limit = 10 } = z
             .object({
-              query: z.string().min(1, '搜尋關鍵字不能為空').max(100, '關鍵字過長，上限 100 字'),
+              query: z.string().min(1, 'Query cannot be empty').max(100, 'Query too long'),
               limit: z.number().min(1).max(50).optional(),
             })
             .parse(request.params.arguments);
@@ -177,21 +187,21 @@ class BuildingCodeServer {
 
           if (results.length === 0) {
             return {
-              content: [{ type: 'text', text: `找不到與「${query}」相關的條文。` }],
+              content: [{ type: 'text', text: `No results found for "${query}" in Buildings Ordinance (Cap. 123).` }],
             };
           }
 
           const formattedResults = results
-            .map((r) => `【${r.chapter} / ${r.articleNum}】\n\n${r.content}\n\n---`)
+            .map((r) => `[${r.chapter} / Section ${r.articleNum}]\n\n${r.content}\n\n---`)
             .join('\n\n');
 
           return {
-            content: [{ type: 'text', text: `搜尋到 ${results.length} 筆結果：\n\n${formattedResults}` }],
+            content: [{ type: 'text', text: `Found ${results.length} result(s) from Buildings Ordinance (Cap. 123):\n\n${formattedResults}` }],
           };
-        } else if (request.params.name === 'search_building_interpretations') {
+        } else if (request.params.name === 'search_hk_practice_notes') {
           const { query, limit = 5 } = z
             .object({
-              query: z.string().min(1, '搜尋關鍵字不能為空'),
+              query: z.string().min(1, 'Query cannot be empty'),
               limit: z.number().min(1).max(20).optional(),
             })
             .parse(request.params.arguments);
@@ -200,26 +210,26 @@ class BuildingCodeServer {
 
           if (results.length === 0) {
             return {
-              content: [{ type: 'text', text: `找不到與「${query}」相關的解釋函。` }],
+              content: [{ type: 'text', text: `No practice notes or circular letters found for "${query}".` }],
             };
           }
 
           const formattedResults = results
-            .map((r) => 
-              `【標題：${r.title}】\n發文日期：${r.date}\n函號：${r.docNo}\n摘要：${r.summary}...\n網址：${r.url}\n\n---`
+            .map((r: PracticeNote) =>
+              `[Title: ${r.title}]\nRef: ${r.refNo}\nDate: ${r.date || 'See link'}\nSummary: ${r.summary}...\nURL: ${r.url}\n\n---`
             )
             .join('\n\n');
 
           return {
-            content: [{ 
-              type: 'text', 
-              text: `搜尋到 ${results.length} 筆解釋函結果（來源：內政部國土管理署）：\n\n${formattedResults}` 
+            content: [{
+              type: 'text',
+              text: `Found ${results.length} result(s) from HK Buildings Department Practice Notes & Circular Letters:\n\n${formattedResults}`,
             }],
           };
-        } else if (request.params.name === 'refresh_data') {
+        } else if (request.params.name === 'refresh_hk_data') {
           this.lawData = await fetchLawData(true);
           return {
-            content: [{ type: 'text', text: '法規資料已成功更新。' }],
+            content: [{ type: 'text', text: 'Buildings Ordinance data refreshed successfully.' }],
           };
         } else {
           throw new McpError(ErrorCode.MethodNotFound, `Unknown tool: ${request.params.name}`);
@@ -227,12 +237,12 @@ class BuildingCodeServer {
       } catch (error) {
         if (error instanceof z.ZodError) {
           return {
-            content: [{ type: 'text', text: `參數錯誤: ${error.issues.map((i) => i.message).join(', ')}` }],
+            content: [{ type: 'text', text: `Parameter error: ${error.issues.map((i) => i.message).join(', ')}` }],
             isError: true,
           };
         }
         return {
-          content: [{ type: 'text', text: `發生錯誤: ${error instanceof Error ? error.message : String(error)}` }],
+          content: [{ type: 'text', text: `Error: ${error instanceof Error ? error.message : String(error)}` }],
           isError: true,
         };
       }
@@ -242,9 +252,9 @@ class BuildingCodeServer {
   async run() {
     const transport = new StdioServerTransport();
     await this.server.connect(transport);
-    console.error('Taiwan Building Code Tracker MCP server running on stdio');
+    console.error('HK Building Code Tracker MCP server running on stdio');
   }
 }
 
-const server = new BuildingCodeServer();
+const server = new HKBuildingCodeServer();
 server.run().catch(console.error);

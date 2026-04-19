@@ -4,8 +4,9 @@ import fs from 'fs/promises';
 import path from 'path';
 import { LawData, Article } from './types.js';
 
-const MOJ_URL = 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070115';
-const CACHE_FILE = path.join(process.cwd(), 'data', 'law_cache.json');
+// Buildings Ordinance (Cap. 123) on legislation.gov.hk
+const LEGISLATION_URL = 'https://www.elegislation.gov.hk/cap123';
+const CACHE_FILE = path.join(process.cwd(), 'data', 'hk_law_cache.json');
 
 export async function fetchLawData(forceRefresh = false): Promise<LawData> {
   if (!forceRefresh) {
@@ -15,65 +16,77 @@ export async function fetchLawData(forceRefresh = false): Promise<LawData> {
         const cacheContent = await fs.readFile(CACHE_FILE, 'utf-8');
         return JSON.parse(cacheContent);
       }
-    } catch (error) {
-      // If error or no cache, proceed to fetch
+    } catch {
+      // proceed to fetch
     }
   }
 
-  const { data } = await axios.get(MOJ_URL, {
+  const { data } = await axios.get(LEGISLATION_URL, {
     headers: {
-      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
+      'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+      'Accept': 'text/html,application/xhtml+xml',
     },
-    responseType: 'text'
+    responseType: 'text',
+    timeout: 30000,
   });
 
   const $ = cheerio.load(data);
-  
-  // Try to get law name from multiple possible locations
-  const lawName = $('#ctl00_cpHolder_lblLawName').text().trim() || 
-                 $('.text-con h1').text().trim() || 
-                 $('title').text().split('-')[0].trim();
-
   const articles: Article[] = [];
-  let currentChapter = '';
 
-  const container = $('.law-reg-content');
-  const children = container.children();
+  // HK law structure: each section is in a row with col-browse-content
+  let currentPart = '';
 
-  children.each((_, el) => {
-    const $el = $(el);
-    if ($el.hasClass('row')) {
-      // Exclude sr-only text from col-no
-      const $colNo = $el.find('.col-no');
-      $colNo.find('.sr-only').remove();
-      const colNo = $colNo.text().trim();
-      
-      const colData = $el.find('.col-data').text().trim().replace(/\s+/g, ' ');
+  // Try multiple selectors for HK legislation site
+  const container = $('.col-browse-content, .browse-content, #content');
 
-      if (colNo) {
-        // Clean up article number
-        const cleanArticleNum = colNo.replace(/\s+/g, '').trim();
+  if (container.length === 0) {
+    // Fallback: parse all <p> and <div> for section numbers
+    $('p, div').each((_, el) => {
+      const text = $(el).text().trim().replace(/\s+/g, ' ');
+      // Match section patterns: "2.", "2A.", "Section 2", "2." at start of text
+      const sectionMatch = text.match(/^(?:Section\s+)?(\d+[A-Z]?)\.\s+(.{20,})/);
+      if (sectionMatch) {
         articles.push({
-          chapter: currentChapter,
-          articleNum: cleanArticleNum,
-          content: colData
+          chapter: currentPart || 'Main',
+          articleNum: sectionMatch[1],
+          content: sectionMatch[2].trim(),
         });
-      } else if (colData && (colData.includes('第') && (colData.includes('章') || colData.includes('編') || colData.includes('節')))) {
-        currentChapter = colData;
       }
-    } else {
-      // Non-row children might be chapter titles
+      // Match Part headings: "Part I", "Part 1", etc.
+      if (/^Part\s+[IXV\d]+/i.test(text) && text.length < 80) {
+        currentPart = text;
+      }
+    });
+  } else {
+    container.find('.row, li, p').each((_, el) => {
+      const $el = $(el);
       const text = $el.text().trim().replace(/\s+/g, ' ');
-      if (text && text.length < 100 && (text.includes('第') && (text.includes('章') || text.includes('編') || text.includes('節')))) {
-        currentChapter = text;
+
+      // Part/Schedule heading
+      if (/^(Part|Schedule|Appendix)\s+[IXV\d]+/i.test(text) && text.length < 100) {
+        currentPart = text;
+        return;
       }
-    }
-  });
+
+      // Section match: "2." or "Section 2" followed by content
+      const sectionMatch = text.match(/^(?:Section\s+)?(\d+[A-Z]?)\.\s*(.{20,})/);
+      if (sectionMatch) {
+        articles.push({
+          chapter: currentPart || 'Main',
+          articleNum: sectionMatch[1],
+          content: sectionMatch[2].trim(),
+        });
+      }
+    });
+  }
+
+  // Extract law name from page title
+  const lawName = $('title').text().split('-')[0].split('|')[0].trim() || 'Buildings Ordinance (Cap. 123)';
 
   const lawData: LawData = {
     lawName,
     lastUpdated: new Date().toISOString(),
-    articles
+    articles,
   };
 
   // Ensure data directory exists

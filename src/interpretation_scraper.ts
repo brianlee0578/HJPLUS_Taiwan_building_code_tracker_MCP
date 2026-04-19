@@ -1,25 +1,20 @@
-import { chromium, Browser, Page } from 'playwright';
-
-export interface Interpretation {
-  title: string;
-  docNo: string;
-  date: string;
-  summary: string;
-  url: string;
-}
+import { chromium, Browser, Page } from "playwright";
+import { PracticeNote } from "./types.js";
 
 export class InterpretationScraper {
   private browser: Browser | null = null;
-  private url = 'https://www.nlma.gov.tw/ch/titlelist/interpcomp';
+
+  // BD Practice Notes and Circular Letters
+  private baseUrl = "https://www.bd.gov.hk";
 
   async init() {
     this.browser = await chromium.launch({
       headless: true,
       args: [
-        '--disable-blink-features=AutomationControlled',
-        '--disable-logging',
-        '--log-level=3'
-      ]
+        "--disable-blink-features=AutomationControlled",
+        "--disable-logging",
+        "--log-level=3",
+      ],
     });
   }
 
@@ -29,95 +24,159 @@ export class InterpretationScraper {
 
   private async getPage(): Promise<Page> {
     if (!this.browser) await this.init();
-    
-    // 建立一個更像真實瀏覽器的 Context
+
     const context = await this.browser!.newContext({
-      userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+      userAgent:
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
       viewport: { width: 1920, height: 1080 },
       deviceScaleFactor: 1,
-      locale: 'zh-TW',
-      timezoneId: 'Asia/Taipei',
+      locale: "en-US",
+      timezoneId: "Asia/Hong_Kong",
     });
 
-    // 關鍵：繞過 webdriver 偵測
+    // Bypass webdriver detection
     await context.addInitScript(() => {
-      Object.defineProperty(navigator, 'webdriver', {
-        get: () => false,
-      });
+      Object.defineProperty(navigator, "webdriver", { get: () => false });
     });
 
     return await context.newPage();
   }
 
-  async search(query: string, limit: number = 5): Promise<Interpretation[]> {
+  async search(query: string, limit: number = 5): Promise<PracticeNote[]> {
     const page = await this.getPage();
     try {
-      console.error('正在連線至國土署解釋函系統...');
-      
-      // 增加延遲與模擬行為
-      await page.goto(this.url, { waitUntil: 'domcontentloaded', timeout: 60000 });
-      await page.waitForTimeout(5000); // 等待 WAF Challenge 執行
+      console.error("Connecting to BD Practice Notes...");
 
-      const title = await page.title();
-      console.error(`頁面標題: ${title}`);
+      // Navigate to practice notes listing
+      const listUrl = `${this.baseUrl}/en/resources/codes-and-references/practice-notes-and-circular-letters/index.html`;
+      await page.goto(listUrl, {
+        waitUntil: "domcontentloaded",
+        timeout: 60000,
+      });
+      await page.waitForTimeout(3000);
 
-      // 嘗試定位關鍵字輸入框
-      // 在 Next.js 版面中，搜尋框通常在一個 form 內
-      const searchInput = page.locator('input[placeholder*="關鍵字"], input#keyword, input[type="text"]').first();
-      
-      if (await searchInput.count() === 0) {
-        console.error('找不到搜尋框，嘗試截圖...');
-        await page.screenshot({ path: 'waf_blocked.png' });
-        return [];
+      // Try to find search/filter functionality
+      const searchInput = page
+        .locator(
+          'input[type="search"], input[placeholder*="Search"], input[type="text"]',
+        )
+        .first();
+      const results: PracticeNote[] = [];
+
+      if ((await searchInput.count()) > 0) {
+        // Use search if available
+        await searchInput.click();
+        await page.keyboard.type(query, { delay: 100 });
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(3000);
       }
 
-      // 模擬人類打字
-      await searchInput.click();
-      await page.keyboard.type(query, { delay: 100 });
-      
-      // 點擊搜尋
-      const searchBtn = page.locator('button:has-text("查詢"), .btn-primary').first();
-      await searchBtn.click();
-      
-      console.error('已送出查詢，等待結果渲染...');
-      await page.waitForTimeout(5000);
-
-      // 解析結果
-      const results = await page.evaluate(() => {
+      // Parse results from page
+      const items = await page.evaluate(() => {
         const items: any[] = [];
-        // 尋找列表，通常在 table 或具有列表特徵的 div 中
-        const links = Array.from(document.querySelectorAll('a'))
-          .filter(a => a.href.includes('/ch/titlelist/interpcomp/') && !a.href.includes('menuid'));
+        // Look for PNAP/PNRC links
+        const links = Array.from(document.querySelectorAll("a")).filter(
+          (a) =>
+            a.href.includes("PNAP") ||
+            a.href.includes("PNRC") ||
+            a.href.includes("JPN") ||
+            a.href.includes("PNBI"),
+        );
 
-        links.forEach(link => {
-          const row = link.closest('tr') || link.closest('.list-item') || link.parentElement;
-          if (row) {
-            items.push({
-              title: link.textContent?.trim() || '無標題',
-              url: link.href,
-              fullText: row.textContent?.replace(/\s+/g, ' ').trim() || ''
-            });
-          }
+        links.forEach((link) => {
+          const row = link.closest("tr, li, .item, .record");
+          items.push({
+            title: link.textContent?.trim() || "Untitled",
+            url: link.href,
+            text: (row?.textContent || link.textContent || "")
+              .replace(/\s+/g, " ")
+              .trim(),
+          });
         });
         return items;
       });
 
-      console.error(`找到 ${results.length} 筆原始結果。`);
+      // Parse and filter results
+      for (const item of items) {
+        if (results.length >= limit) break;
 
-      return results
-        .filter((v, i, a) => a.findIndex(t => t.url === v.url) === i) // 去重
-        .slice(0, limit)
-        .map(item => ({
-          title: item.title,
-          docNo: item.fullText.match(/[\u4e00-\u9fa5]+字第\d+號/)?.[0] || '點擊查看函號',
-          date: item.fullText.match(/\d{3}\/\d{2}\/\d{2}/)?.[0] || '',
-          summary: item.fullText.substring(0, 300),
-          url: item.url
-        }));
+        // Extract reference number
+        const refMatch =
+          item.title.match(/(PNAP|PNRC|JPN|PNBI|Circular)\s*[\d]+/i) ||
+          item.text.match(/(PNAP|PNRC|JPN|PNBI|Circular)\s*[\d]+/i);
 
+        // Extract date
+        const dateMatch =
+          item.text.match(
+            /\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}/i,
+          ) || item.text.match(/\d{4}-\d{2}-\d{2}/);
+
+        results.push({
+          title: item.title.substring(0, 200),
+          refNo: refMatch ? refMatch[0] : "See link",
+          date: dateMatch ? dateMatch[0] : "",
+          summary: item.text.substring(0, 300),
+          url: item.url.startsWith("http")
+            ? item.url
+            : `${this.baseUrl}${item.url}`,
+        });
+      }
+
+      // If no results from listing page, try site search
+      if (results.length === 0) {
+        await page.goto(`${this.baseUrl}/en/index.html`, {
+          waitUntil: "domcontentloaded",
+          timeout: 30000,
+        });
+        const siteSearch = page
+          .locator('input[type="search"], input[name="q"], input#search')
+          .first();
+
+        if ((await siteSearch.count()) > 0) {
+          await siteSearch.fill(query);
+          await page.keyboard.press("Enter");
+          await page.waitForTimeout(5000);
+
+          const searchResults = await page.evaluate(() => {
+            const items: any[] = [];
+            document
+              .querySelectorAll('a[href*="PNAP"], a[href*="PNRC"]')
+              .forEach((a: Element) => {
+                const anchor = a as HTMLAnchorElement;
+                items.push({
+                  title: anchor.textContent?.trim() || "",
+                  url: anchor.href,
+                  text:
+                    anchor.closest("td, li, .result")?.textContent ||
+                    anchor.textContent ||
+                    "",
+                });
+              });
+            return items;
+          });
+
+          for (const item of searchResults) {
+            if (results.length >= limit) break;
+            const refMatch = item.text.match(
+              /(PNAP|PNRCBQUMJNI|PNBI|Circular)\s*[\d]+/i,
+            );
+            results.push({
+              title:
+                item.title.substring(0, 200) || item.text.substring(0, 100),
+              refNo: refMatch ? refMatch[0] : "See link",
+              date: "",
+              summary: item.text.substring(0, 300),
+              url: item.url,
+            });
+          }
+        }
+      }
+
+      console.error(`Found ${results.length} practice notes.`);
+      return results;
     } catch (error) {
-      console.error('Scraping Error:', error);
-      await page.screenshot({ path: 'error.png' });
+      console.error("Scraping Error:", error);
+      await page.screenshot({ path: "bd_error.png" });
       return [];
     } finally {
       await page.close();
@@ -127,17 +186,23 @@ export class InterpretationScraper {
   async getDetail(url: string): Promise<string> {
     const page = await this.getPage();
     try {
-      await page.goto(url, { waitUntil: 'domcontentloaded' });
-      await page.waitForTimeout(3000);
-      
+      await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+      await page.waitForTimeout(2000);
+
       const content = await page.evaluate(() => {
-        const target = document.querySelector('.content_text, .article_content, #main-content, article');
-        return target?.textContent?.trim() || document.body.textContent?.trim() || '無法讀取內容';
+        const target = document.querySelector(
+          ".content, .article-content, #main-content, article, main",
+        );
+        return (
+          target?.textContent?.trim() ||
+          document.body.textContent?.trim() ||
+          "Unable to read content"
+        );
       });
-      
-      return content.replace(/\s+/g, ' ').substring(0, 1000);
+
+      return content.replace(/\s+/g, " ").substring(0, 2000);
     } catch (error) {
-      return `讀取詳細內容失敗: ${error instanceof Error ? error.message : String(error)}`;
+      return `Failed to read detail: ${error instanceof Error ? error.message : String(error)}`;
     } finally {
       await page.close();
     }

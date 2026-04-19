@@ -1,7 +1,7 @@
 {
-  "name": "taiwam_building_code_tracker",
+  "name": "hk_building_code_tracker",
   "version": "1.0.0",
-  "description": "這是用來放開發樣板用的repo",
+  "description": "Hong Kong Building Code Tracker MCP - Buildings Ordinance (Cap. 123) and Practice Notes search tool",
   "type": "commonjs",
   "scripts": {
     "start": "tsx src/index.ts",
@@ -10,7 +10,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "http://192.168.0.125:3004/HJPLUS/Taiwam_building_code_tracker.git"
+    "url": ""
   },
   "keywords": [],
   "author": "",
