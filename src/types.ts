@@ -1,7 +1,9 @@
 export interface Article {
   chapter: string; // e.g., "Part I", "Section 2"
+  chapterZh?: string; // Chinese chapter name
   articleNum: string; // e.g., "2", "2A", "Schedule 1"
   content: string;
+  contentZh?: string; // Chinese title
 }
 
 export interface LawData {
