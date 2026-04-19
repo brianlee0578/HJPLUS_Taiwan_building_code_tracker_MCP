@@ -3,7 +3,9 @@ import fs from "fs";
 import path from "path";
 import { LawData, Article } from "./types.js";
 
-const LEGISLATION_URL = "https://www.elegislation.gov.hk/hk/cap123";
+const LEGISLATION_URL_EN = "https://www.elegislation.gov.hk/hk/cap123";
+const LEGISLATION_URL_ZH =
+  "https://www.elegislation.gov.hk/hk/cap123!en-zh-Hant-HK?xpid=ID_1438402640967_001";
 const CACHE_FILE = path.join(process.cwd(), "data", "hk_law_cache.json");
 
 function bbBrowserFetch(url: string): string {
@@ -28,31 +30,30 @@ function extractVlisHash(html: string): string | null {
   return match ? match[1] : null;
 }
 
-interface Provision {
+interface RawProvision {
   PROV_TYPE: string;
-  f: string;
   PROV_TITLE: string;
+  BILINGUAL_TITLE: string;
   _f: string;
+  _g: string;
 }
 
-function parseProvisions(jsContent: string): Provision[] {
+function parseProvisions(jsContent: string): RawProvision[] {
   const match = jsContent.match(/var provisions=\[(.+)\];/s);
   if (!match) {
     throw new Error("Could not find provisions array in vlisscript");
   }
 
   const arrayContent = match[1];
-
-  // Use Function constructor to safely evaluate the JavaScript array
-  // This handles dates and other complex values correctly
   const safeEval = new Function(`return [${arrayContent}]`);
   const rawProvisions = safeEval();
 
   return rawProvisions.map((p: Record<string, unknown>) => ({
     PROV_TYPE: String(p.PROV_TYPE || ""),
-    f: String(p.f || ""),
     PROV_TITLE: String(p.PROV_TITLE || ""),
-    _f: p._f ? String(p._f) : undefined,
+    BILINGUAL_TITLE: p.BILINGUAL_TITLE ? String(p.BILINGUAL_TITLE) : "",
+    _f: p._f ? String(p._f) : "",
+    _g: p._g ? String(p._g) : "",
   }));
 }
 
@@ -69,38 +70,70 @@ export function fetchLawData(forceRefresh = false): LawData {
   }
 
   console.error(
-    "Fetching Buildings Ordinance (Cap. 123) from legislation.gov.hk...",
+    "Fetching Buildings Ordinance (Cap. 123) EN + ZH from legislation.gov.hk...",
   );
 
-  const mainPageHtml = bbBrowserFetch(LEGISLATION_URL);
-  const hash = extractVlisHash(mainPageHtml);
+  // Fetch EN version
+  const enPageHtml = bbBrowserFetch(LEGISLATION_URL_EN);
+  const enHash = extractVlisHash(enPageHtml);
+  if (!enHash) {
+    throw new Error("Could not extract vlisscript hash from EN page");
+  }
+  console.error(`EN vlisscript hash: ${enHash}`);
+  const enVlisUrl = `https://www.elegislation.gov.hk/vlisscript?skipHSC=true&hash=${enHash}&_os=1`;
+  const enContent = bbBrowserFetch(enVlisUrl);
+  const enProvisions = parseProvisions(enContent);
 
-  if (!hash) {
-    throw new Error("Could not extract vlisscript hash from page");
+  // Fetch ZH version
+  const zhPageHtml = bbBrowserFetch(LEGISLATION_URL_ZH);
+  const zhHash = extractVlisHash(zhPageHtml);
+  if (!zhHash) {
+    throw new Error("Could not extract vlisscript hash from ZH page");
+  }
+  console.error(`ZH vlisscript hash: ${zhHash}`);
+  const zhVlisUrl = `https://www.elegislation.gov.hk/vlisscript?skipHSC=true&hash=${zhHash}&_os=1`;
+  const zhContent = bbBrowserFetch(zhVlisUrl);
+  const zhProvisions = parseProvisions(zhContent);
+
+  console.error(
+    `Found ${enProvisions.length} EN provisions, ${zhProvisions.length} ZH provisions`,
+  );
+
+  // Build ZH lookup by _f (section number)
+  const zhBySection: Record<string, { title: string; chapter: string }> = {};
+  let zhCurrentChapter = "";
+
+  for (const prov of zhProvisions) {
+    if (prov.PROV_TYPE === "P") {
+      zhCurrentChapter = prov.BILINGUAL_TITLE || prov.PROV_TITLE;
+      continue;
+    }
+    if (prov.PROV_TYPE === "S" && prov._f) {
+      zhBySection[prov._f] = {
+        title: prov.BILINGUAL_TITLE || "",
+        chapter: zhCurrentChapter,
+      };
+    }
   }
 
-  console.error(`Found vlisscript hash: ${hash}`);
-
-  const vlisscriptUrl = `https://www.elegislation.gov.hk/vlisscript?skipHSC=true&hash=${hash}&_os=1`;
-  const vlisscriptContent = bbBrowserFetch(vlisscriptUrl);
-
-  const provisions = parseProvisions(vlisscriptContent);
-  console.error(`Found ${provisions.length} provisions`);
-
+  // Build articles with both EN and ZH
   const articles: Article[] = [];
-  let currentPart = "Main";
+  let enCurrentChapter = "";
 
-  for (const prov of provisions) {
+  for (const prov of enProvisions) {
     if (prov.PROV_TYPE === "P") {
-      currentPart = `Part ${prov._f || prov.f}`;
+      enCurrentChapter = prov.PROV_TITLE;
       continue;
     }
 
     if (prov.PROV_TYPE === "S" && prov._f) {
+      const zh = zhBySection[prov._f] || {};
       articles.push({
-        chapter: currentPart,
+        chapter: enCurrentChapter,
+        chapterZh: zh.chapter || prov._g, // _g has Chinese ref like 第1條 if no chapter found
         articleNum: prov._f,
         content: prov.PROV_TITLE,
+        contentZh: zh.title || prov._g,
       });
     }
   }
@@ -114,7 +147,9 @@ export function fetchLawData(forceRefresh = false): LawData {
   fs.mkdirSync(path.dirname(CACHE_FILE), { recursive: true });
   fs.writeFileSync(CACHE_FILE, JSON.stringify(lawData, null, 2), "utf-8");
 
-  console.error(`Cached ${articles.length} articles to ${CACHE_FILE}`);
+  console.error(
+    `Cached ${articles.length} bilingual articles to ${CACHE_FILE}`,
+  );
 
   return lawData;
 }
