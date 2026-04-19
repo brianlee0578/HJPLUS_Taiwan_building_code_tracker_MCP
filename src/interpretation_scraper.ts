@@ -74,7 +74,7 @@ export class InterpretationScraper {
       // Extract metadata and build results
       for (const link of filteredLinks.slice(0, limit)) {
         // Parse PNAP number from text (e.g., "ADM-1" -> "ADM-001")
-        const pnapMatch = link.text.match(/(ADM|PNAP|PNRC==============================]|PNBI)[-\s]*(\d+)/i);
+        const pnapMatch = link.text.match(/(ADM|ADV|APP)[-\\s]*(\\d+)/i);
         const refNo = pnapMatch ? `${pnapMatch[1].toUpperCase()}-${pnapMatch[2].padStart(3, '0')}` : link.text;
 
         // Try to get date from the row
