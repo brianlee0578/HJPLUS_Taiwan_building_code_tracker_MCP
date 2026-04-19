@@ -1,0 +1,846 @@
+{
+  "lawName": "Buildings Ordinance (Cap. 123)",
+  "lastUpdated": "2026-04-19T08:41:08.903Z",
+  "articles": [
+    {
+      "chapter": "",
+      "chapterZh": "第1條",
+      "articleNum": "1",
+      "content": "Short title",
+      "contentZh": "簡稱"
+    },
+    {
+      "chapter": "",
+      "chapterZh": "第2條",
+      "articleNum": "2",
+      "content": "Interpretation",
+      "contentZh": "釋義"
+    },
+    {
+      "chapter": "",
+      "chapterZh": "第2A條",
+      "articleNum": "2A",
+      "content": "Designation of specialized works",
+      "contentZh": "專門工程的指定"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "3",
+      "content": "Registers of authorized persons, structural engineers, geotechnical engineers and inspectors",
+      "contentZh": "認可人士、結構工程師、岩土工程師及檢驗人員的名冊"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "4",
+      "content": "Appointment and duties of authorized person, registered structural engineer or registered geotechnical engineer",
+      "contentZh": "認可人士、註冊結構工程師或註冊岩土工程師的委任及職責"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "4A",
+      "content": "Appointment of prescribed building professionals: minor works commenced or carried out without approval and consent",
+      "contentZh": "訂明建築專業人士的委任︰在沒有批准及同意下展開或進行小型工程"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "4B",
+      "content": "Duties of prescribed building professional appointed or nominated in respect of minor works commenced under simplified requirements",
+      "contentZh": "就根據簡化規定展開的小型工程獲委任或提名的訂明建築專業人士的職責"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "5",
+      "content": "Appointment and powers of disciplinary board",
+      "contentZh": "紀律委員會的委任及權力"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "5A",
+      "content": "Authorized Persons’, Registered Structural Engineers’ and Registered Geotechnical Engineers’ Disciplinary Board Panel and Registered Inspectors’ Disciplinary Board Panel",
+      "contentZh": "認可人士、註冊結構工程師及註冊岩土工程師紀律委員團及註冊檢驗人員紀律委員團"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "5AA",
+      "content": "Secretary to the disciplinary board",
+      "contentZh": "紀律委員會秘書"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "6",
+      "content": "(Repealed)",
+      "contentZh": "(廢除)"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "7",
+      "content": "Disciplinary proceedings for authorized person, registered structural engineer, registered geotechnical engineer or registered inspector",
+      "contentZh": "就認可人士、註冊結構工程師、註冊岩土工程師或註冊檢驗人員進行的紀律處分程序"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "8",
+      "content": "Contractors Registration Committee",
+      "contentZh": "承建商註冊事務委員會"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "8A",
+      "content": "Registers of contractors, etc.",
+      "contentZh": "承建商名冊等"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "8B",
+      "content": "Application for registration as a contractor",
+      "contentZh": "註冊為承建商的申請"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "8C",
+      "content": "Renewal of registration as a contractor",
+      "contentZh": "承建商註冊的續期"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "8D",
+      "content": "Restoring name to register of contractors",
+      "contentZh": "將姓名或名稱重新列入承建商名冊"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "8E",
+      "content": "Building Authority to give reasons",
+      "contentZh": "建築事務監督須述明理由"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "8F",
+      "content": "Effective dates",
+      "contentZh": "生效日期"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "8G",
+      "content": "(Repealed)",
+      "contentZh": "(廢除)"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "9",
+      "content": "Appointment and duties of registered contractors",
+      "contentZh": "註冊承建商的委任及職責"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "9AA",
+      "content": "Appointment and duties of prescribed registered contractors: minor works",
+      "contentZh": "訂明註冊承建商的委任及職責︰小型工程"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "9A",
+      "content": "Appeals from Registration Committees",
+      "contentZh": "就註冊事務委員會的決定而提出的上訴"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "10",
+      "content": "(Repealed)",
+      "contentZh": "(廢除)"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "11",
+      "content": "Appointment and powers of disciplinary board",
+      "contentZh": "紀律委員會的委任及權力"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "11A",
+      "content": "Contractors’ Disciplinary Board Panel",
+      "contentZh": "承建商紀律委員團"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "11AA",
+      "content": "Secretary to the disciplinary board",
+      "contentZh": "紀律委員會秘書"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "12",
+      "content": "(Repealed)",
+      "contentZh": "(廢除)"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "13",
+      "content": "Disciplinary proceedings for contractors",
+      "contentZh": "承建商的紀律處分程序"
+    },
+    {
+      "chapter": "Authorized Persons, Registered Structural Engineers, Registered Geotechnical Engineers, Registered Inspectors and Registered Contractors",
+      "chapterZh": "認可人士、註冊結構工程師、註冊岩土工程師、註冊檢驗人員及註冊承建商",
+      "articleNum": "13A",
+      "content": "Appeal against Building Authority’s decision",
+      "contentZh": "針對建築事務監督的決定而提出的上訴"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "14",
+      "content": "Approval and consent required for commencement of building works, etc.",
+      "contentZh": "展開建築工程等所需的批准及同意"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "14A",
+      "content": "Building Authority not deemed to consent if supervision plan not lodged",
+      "contentZh": "如不遞交監工計劃書不得當作建築事務監督同意"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "14AA",
+      "content": "Approval and consent not required for minor works",
+      "contentZh": "小型工程不需批准及同意"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "15",
+      "content": "Approval and consent deemed to be given unless refusal notified",
+      "contentZh": "除非發出拒絕的通知，否則當作給予批准及同意"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "16",
+      "content": "Grounds on which approval or consent may be refused",
+      "contentZh": "拒絕給予批准或同意可根據的理由"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "17",
+      "content": "Conditions may be imposed in certain cases",
+      "contentZh": "在某些情況下可施加條件"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "17A",
+      "content": "Incompatibility with sewage tunnel works",
+      "contentZh": "與污水隧道工程不相容"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "18",
+      "content": "Authority to erect shoring in certain cases",
+      "contentZh": "授權在某些情況下豎設撑柱"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "18A",
+      "content": "Claims for compensation",
+      "contentZh": "申索補償"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "19",
+      "content": "Provision for urgent work",
+      "contentZh": "有關緊急工程的規定"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "20",
+      "content": "Resumption of work suspended",
+      "contentZh": "恢復暫停的工程"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "21",
+      "content": "Occupation of new building",
+      "contentZh": "新建築物的佔用"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "22",
+      "content": "Powers of Building Authority",
+      "contentZh": "建築事務監督的權力"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "23",
+      "content": "Building works, etc. to cease on order of Building Authority",
+      "contentZh": "建築工程在建築事務監督的命令下須停止等"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "24",
+      "content": "Order for demolition, removal, or alteration of building, building works (other than minor works commenced under simplified requirements) or street works",
+      "contentZh": "拆卸、移去或改動建築物、建築工程(根據簡化規定展開的小型工程除外)或街道工程的命令"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "24A",
+      "content": "Order to cease or remedy dangerous works",
+      "contentZh": "停止危險工程或對危險工程作出補救的命令"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "24AA",
+      "content": "Order for demolition, removal, or alteration of minor works commenced under simplified requirements",
+      "contentZh": "拆卸、移去或改動根據簡化規定展開的小型工程的命令"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "24B",
+      "content": "Priority demolition",
+      "contentZh": "優先拆卸"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "24C",
+      "content": "Notice for demolition or alteration of building or building works",
+      "contentZh": "就建築物或建築工程的拆卸或改動發出的通知"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "25",
+      "content": "Change in use of buildings",
+      "contentZh": "建築物用途的更改"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "26",
+      "content": "Dangerous buildings",
+      "contentZh": "危險建築物"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "26A",
+      "content": "Defective buildings",
+      "contentZh": "欠妥的建築物"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "27",
+      "content": "Closure Order",
+      "contentZh": "封閉令"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "27A",
+      "content": "Dangerous hillsides, etc.",
+      "contentZh": "危險山坡等"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "27B",
+      "content": "Danger to buildings caused by abstraction of groundwater from wells",
+      "contentZh": "從水井抽取地下水對建築物造成的危險"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "27C",
+      "content": "Water pipes, drains or sewers laid in slopes, etc.",
+      "contentZh": "在斜坡等敷設的水管、排水渠或污水渠"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "28",
+      "content": "Drainage",
+      "contentZh": "排水"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "28A",
+      "content": "Groundwater drainage works in scheduled area",
+      "contentZh": "附表所列地區內的地下水排水工程"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "28B",
+      "content": "Authorization to carry out relevant works in case of objection etc. by persons whose property is affected",
+      "contentZh": "在物業受影響的人提出反對等的情況下授權進行有關工程"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "28C",
+      "content": "Magistrate’s warrant",
+      "contentZh": "裁判官的手令"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "28D",
+      "content": "Obligation to make good, and compensation for, damage",
+      "contentZh": "修復損毀的義務及損毀的補償"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "29",
+      "content": "Construction and maintenance of private streets and access roads",
+      "contentZh": "私家街道及通路的建造及保養"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "29A",
+      "content": "Maintenance of emergency vehicular access",
+      "contentZh": "緊急車輛通道的保養"
+    },
+    {
+      "chapter": "Control of Building",
+      "chapterZh": "建築管制",
+      "articleNum": "30",
+      "content": "Openings to or from streets",
+      "contentZh": "街道的出入口"
+    },
+    {
+      "chapter": "Inspection and Repair of Building",
+      "chapterZh": "建築物的檢驗及修葺",
+      "articleNum": "30A",
+      "content": "Application",
+      "contentZh": "適用範圍"
+    },
+    {
+      "chapter": "Inspection and Repair of Building",
+      "chapterZh": "建築物的檢驗及修葺",
+      "articleNum": "30B",
+      "content": "Obligation on owners to carry out prescribed inspection and prescribed repair in respect of buildings",
+      "contentZh": "擁有人對建築物進行訂明檢驗及訂明修葺的義務"
+    },
+    {
+      "chapter": "Inspection and Repair of Building",
+      "chapterZh": "建築物的檢驗及修葺",
+      "articleNum": "30C",
+      "content": "Obligation on owners to carry out prescribed inspection and prescribed repair in respect of windows",
+      "contentZh": "擁有人就窗戶進行訂明檢驗及訂明修葺的義務"
+    },
+    {
+      "chapter": "Inspection and Repair of Building",
+      "chapterZh": "建築物的檢驗及修葺",
+      "articleNum": "30D",
+      "content": "Appointment and duties of registered inspectors",
+      "contentZh": "註冊檢驗人員的委任及職責"
+    },
+    {
+      "chapter": "Inspection and Repair of Building",
+      "chapterZh": "建築物的檢驗及修葺",
+      "articleNum": "30E",
+      "content": "Appointment and duties of qualified persons",
+      "contentZh": "合資格人士的委任及職責"
+    },
+    {
+      "chapter": "Inspection and Repair of Building",
+      "chapterZh": "建築物的檢驗及修葺",
+      "articleNum": "30F",
+      "content": "Duties of registered general building contractors and registered minor works contractors",
+      "contentZh": "註冊一般建築承建商及註冊小型工程承建商的職責"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "31",
+      "content": "Projections on or over streets",
+      "contentZh": "在街道上或街道上方的伸出物"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "32",
+      "content": "Naming of streets and numbering of buildings",
+      "contentZh": "街道命名與建築物編號"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "32A",
+      "content": "Carrying out of other works and provision of services",
+      "contentZh": "其他工程的進行和服務的提供"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "32B",
+      "content": "Cost of abortive visit",
+      "contentZh": "前往施工未遂的費用"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "33",
+      "content": "Recovery of costs and surcharge by Building Authority",
+      "contentZh": "由建築事務監督追討費用及附加費"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "34",
+      "content": "Disposal of materials resulting from works carried out by Building Authority",
+      "contentZh": "對建築事務監督進行工程所產生的物料的處置"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "35",
+      "content": "Service of notices and orders",
+      "contentZh": "通知及命令的送達"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "36",
+      "content": "(Repealed)",
+      "contentZh": "(廢除)"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "36A",
+      "content": "(Repealed)",
+      "contentZh": "(廢除)"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "36B",
+      "content": "(Repealed)",
+      "contentZh": "(廢除)"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "36C",
+      "content": "Powers to make records of specified documents and copy records",
+      "contentZh": "製作指明文件的紀錄和紀錄的文本或副本的權力"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "36D",
+      "content": "Disposal of documents",
+      "contentZh": "文件的處置"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "36E",
+      "content": "Specified document records to be treated as specified documents",
+      "contentZh": "指明文件紀錄視為指明文件"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "36F",
+      "content": "Making available specified document records to public through electronic networks",
+      "contentZh": "透過電子網絡向公眾提供指明文件紀錄"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "36G",
+      "content": "Issue, certification and inspection of copies, etc. of specified documents or specified document records",
+      "contentZh": "指明文件的或指明文件紀錄的文本或副本等的發出、核證及查閱"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "36H",
+      "content": "Power to certify copies, etc. of specified documents or specified document records",
+      "contentZh": "核證指明文件的或指明文件紀錄的文本或副本等的權力"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "36I",
+      "content": "Admissibility in evidence of copies, etc.",
+      "contentZh": "文本或副本等作為證據的可接納性"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "37",
+      "content": "Limitation of public liability",
+      "contentZh": "公職人員的法律責任的限制"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "38",
+      "content": "Regulations",
+      "contentZh": "規例"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "39",
+      "content": "Application of new regulations",
+      "contentZh": "新規例的適用範圍"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "39A",
+      "content": "Technical memorandum",
+      "contentZh": "技術備忘錄"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "39B",
+      "content": "Obstruction of owners’ corporation",
+      "contentZh": "阻礙業主立案法團"
+    },
+    {
+      "chapter": "Miscellaneous and General",
+      "chapterZh": "雜項及一般規定",
+      "articleNum": "39C",
+      "content": "Building Authority must not serve order under section 24 or notice under section 24C",
+      "contentZh": "建築事務監督不得根據第24條送達命令或根據第24C條送達通知"
+    },
+    {
+      "chapter": "Offences",
+      "chapterZh": "罪行",
+      "articleNum": "40",
+      "content": "Offences",
+      "contentZh": "罪行"
+    },
+    {
+      "chapter": "Exemptions",
+      "chapterZh": "豁免",
+      "articleNum": "41",
+      "content": "Exemptions",
+      "contentZh": "豁免"
+    },
+    {
+      "chapter": "Exemptions",
+      "chapterZh": "豁免",
+      "articleNum": "42",
+      "content": "Building Authority’s powers of exemption",
+      "contentZh": "建築事務監督的豁免權力"
+    },
+    {
+      "chapter": "Appeals",
+      "chapterZh": "上訴",
+      "articleNum": "43",
+      "content": "Interpretation",
+      "contentZh": "釋義"
+    },
+    {
+      "chapter": "Appeals",
+      "chapterZh": "上訴",
+      "articleNum": "44",
+      "content": "Appeals from decisions of Building Authority",
+      "contentZh": "就建築事務監督的決定提出上訴"
+    },
+    {
+      "chapter": "Appeals",
+      "chapterZh": "上訴",
+      "articleNum": "45",
+      "content": "Appeal Tribunal Panel",
+      "contentZh": "上訴審裁團"
+    },
+    {
+      "chapter": "Appeals",
+      "chapterZh": "上訴",
+      "articleNum": "46",
+      "content": "Secretary to the Appeal Tribunal",
+      "contentZh": "上訴審裁小組秘書"
+    },
+    {
+      "chapter": "Appeals",
+      "chapterZh": "上訴",
+      "articleNum": "47",
+      "content": "Notice of appeal",
+      "contentZh": "上訴通知"
+    },
+    {
+      "chapter": "Appeals",
+      "chapterZh": "上訴",
+      "articleNum": "48",
+      "content": "Appeal Tribunal",
+      "contentZh": "上訴審裁小組"
+    },
+    {
+      "chapter": "Appeals",
+      "chapterZh": "上訴",
+      "articleNum": "49",
+      "content": "Preliminary hearing",
+      "contentZh": "初步聆訊"
+    },
+    {
+      "chapter": "Appeals",
+      "chapterZh": "上訴",
+      "articleNum": "50",
+      "content": "Determination of appeal",
+      "contentZh": "上訴的裁定"
+    },
+    {
+      "chapter": "Appeals",
+      "chapterZh": "上訴",
+      "articleNum": "51",
+      "content": "Power to award costs",
+      "contentZh": "判給訟費的權力"
+    },
+    {
+      "chapter": "Appeals",
+      "chapterZh": "上訴",
+      "articleNum": "52",
+      "content": "Representation",
+      "contentZh": "申述"
+    },
+    {
+      "chapter": "Appeals",
+      "chapterZh": "上訴",
+      "articleNum": "53",
+      "content": "Inspection",
+      "contentZh": "檢查"
+    },
+    {
+      "chapter": "Appeals",
+      "chapterZh": "上訴",
+      "articleNum": "53A",
+      "content": "Immunity",
+      "contentZh": "豁免權"
+    },
+    {
+      "chapter": "Appeals",
+      "chapterZh": "上訴",
+      "articleNum": "53B",
+      "content": "Offences in respect of Appeal Tribunal",
+      "contentZh": "與上訴審裁小組有關的罪行"
+    },
+    {
+      "chapter": "Appeals",
+      "chapterZh": "上訴",
+      "articleNum": "53C",
+      "content": "Case stated",
+      "contentZh": "案件呈述"
+    },
+    {
+      "chapter": "Appeals",
+      "chapterZh": "上訴",
+      "articleNum": "53D",
+      "content": "Chairman’s power to determine procedure",
+      "contentZh": "主席決定程序的權力"
+    },
+    {
+      "chapter": "Transitional Arrangements",
+      "chapterZh": "過渡性安排",
+      "articleNum": "53E",
+      "content": "Interpretation",
+      "contentZh": "釋義"
+    },
+    {
+      "chapter": "Transitional Arrangements",
+      "chapterZh": "過渡性安排",
+      "articleNum": "53F",
+      "content": "(Omitted as spent)",
+      "contentZh": "(已失時效而略去)"
+    },
+    {
+      "chapter": "Transitional Arrangements",
+      "chapterZh": "過渡性安排",
+      "articleNum": "53G",
+      "content": "Preservation of right of appeal and determination of pending applications",
+      "contentZh": "上訴權利的保留以及待決申請的裁定"
+    },
+    {
+      "chapter": "Transitional Arrangements",
+      "chapterZh": "過渡性安排",
+      "articleNum": "53H",
+      "content": "Inclusion of certain registered professional engineers in geotechnical engineers’ register",
+      "contentZh": "將某些註冊專業工程師列入岩土工程師名冊"
+    },
+    {
+      "chapter": "Transitional Arrangements",
+      "chapterZh": "過渡性安排",
+      "articleNum": "53I",
+      "content": "Application for inclusion in geotechnical engineers’ register without prescribed qualifications",
+      "contentZh": "申請在沒有訂明資格的情況下名列岩土工程師名冊"
+    },
+    {
+      "chapter": "Transitional Arrangements",
+      "chapterZh": "過渡性安排",
+      "articleNum": "53J",
+      "content": "Transitional provisions for other miscellaneous matters",
+      "contentZh": "其他雜項事宜的過渡性條文"
+    },
+    {
+      "chapter": "Saving and Validation",
+      "chapterZh": "保留條文及認可",
+      "articleNum": "54",
+      "content": "Saving",
+      "contentZh": "保留條文"
+    },
+    {
+      "chapter": "Saving and Validation",
+      "chapterZh": "保留條文及認可",
+      "articleNum": "55",
+      "content": "Validation",
+      "contentZh": "認可"
+    },
+    {
+      "chapter": "(added)",
+      "chapterZh": "(增補)",
+      "articleNum": "56",
+      "content": "Savings and transitional provisions relating to minor works",
+      "contentZh": "關於小型工程的保留條文及過渡性條文"
+    }
+  ]
+}
